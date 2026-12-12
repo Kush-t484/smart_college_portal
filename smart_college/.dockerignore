@@ -1,0 +1,15 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+**/node_modules
+backend/data
+**/data/backups
+**/backups
+**/*.sqlite
+**/*.sqlite-shm
+**/*.sqlite-wal
+**/coverage

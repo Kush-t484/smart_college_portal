@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Students | Smart College Portal</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="admin_dashboard.html" class="sidebar-brand">
+                <div class="sidebar-brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <span>COLLEGE PORTAL</span>
+            </a>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="sidebar-item"><a href="admin_dashboard.html" class="sidebar-link"><i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span></a></li>
+            <li class="sidebar-item"><a href="admin_database.html" class="sidebar-link"><i class="fa-solid fa-database"></i> <span>Data Management</span></a></li>
+            <li class="sidebar-item"><a href="admin_departments.html" class="sidebar-link"><i class="fa-solid fa-building-columns"></i> <span>Departments</span></a></li>
+            <li class="sidebar-item"><a href="admin_branches.html" class="sidebar-link"><i class="fa-solid fa-code-branch"></i> <span>Branches</span></a></li>
+            <li class="sidebar-item"><a href="admin_students.html" class="sidebar-link active"><i class="fa-solid fa-user-graduate"></i> <span>Students</span></a></li>
+            <li class="sidebar-item"><a href="admin_teachers.html" class="sidebar-link"><i class="fa-solid fa-chalkboard-user"></i> <span>Teachers</span></a></li>
+            <li class="sidebar-item"><a href="admin_subjects.html" class="sidebar-link"><i class="fa-solid fa-book-open"></i> <span>Subjects</span></a></li>
+            <li class="sidebar-item"><a href="admin_reports.html" class="sidebar-link"><i class="fa-solid fa-file-contract"></i> <span>Reports</span></a></li>
+        </ul>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="navbar">
+            <div class="navbar-title"><i class="fa-solid fa-university" style="color: var(--primary); margin-right: 8px;"></i> College Management System</div>
+            <div class="navbar-user">
+                <span class="user-badge">ADMIN</span>
+                <span style="font-weight: 600; font-size: 0.9rem;">System Administrator</span>
+                <a href="login.html" class="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </div>
+        </header>
+
+        <main class="content-body">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">College Student Directory</h1>
+                    <p class="page-subtitle">View, filter, and register students across all departments and semesters</p>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <form>
+                    <div class="form-grid">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Search Name / Roll No</label>
+                            <input type="text" id="searchInput" class="form-control" placeholder="Type to search...">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Branch</label>
+                            <select id="branchFilter" class="form-select">
+                                <option value="">All Branches</option>
+                                <option value="AIML">AIML</option>
+                                <option value="CSE">CSE</option>
+                                <option value="CSE-AI">CSE-AI</option>
+                                <option value="ECE">ECE</option>
+                                <option value="ME">ME</option>
+                                <option value="CE">CE</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Semester</label>
+                            <select id="semFilter" class="form-select">
+                                <option value="">All Semesters</option>
+                                <option value="Sem 1">Sem 1</option>
+                                <option value="Sem 2">Sem 2</option>
+                                <option value="Sem 3">Sem 3</option>
+                                <option value="Sem 4">Sem 4</option>
+                                <option value="Sem 5">Sem 5</option>
+                                <option value="Sem 6">Sem 6</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0; display: flex; align-items: flex-end;">
+                            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;"><i class="fa-solid fa-filter"></i> Filter</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 3fr; gap: 1.5rem;">
+                <div class="card">
+                    <div class="card-header"><h3 class="card-title"><i class="fa-solid fa-user-plus" style="color: var(--primary); margin-right: 8px;"></i> Add Student</h3></div>
+                    <form>
+                        <div class="form-group">
+                            <label class="form-label">Roll Number</label>
+                            <input type="text" id="newRoll" class="form-control" placeholder="e.g. 141" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Student Name</label>
+                            <input type="text" id="newName" class="form-control" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">College Email</label>
+                            <input type="email" id="newEmail" class="form-control" placeholder="Enter college email" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Branch</label>
+                            <select id="newBranch" class="form-select" required>
+                                <option value="AIML">AIML</option>
+                                <option value="CSE">CSE</option>
+                                <option value="CSE-AI">CSE-AI</option>
+                                <option value="ECE">ECE</option>
+                                <option value="ME">ME</option>
+                                <option value="CE">CE</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Semester</label>
+                            <select id="newSem" class="form-select" required>
+                                <option value="Sem 1">Sem 1</option>
+                                <option value="Sem 2">Sem 2</option>
+                                <option value="Sem 3">Sem 3</option>
+                                <option value="Sem 4">Sem 4</option>
+                                <option value="Sem 5">Sem 5</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;"><i class="fa-solid fa-save"></i> Save Student</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fa-solid fa-users" style="margin-right: 8px;"></i> Student Roster</h3>
+                        <span id="studentCount" class="badge badge-info">Loading...</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table" id="studentTable">
+                            <thead>
+                                <tr><th>Roll No</th><th>Name</th><th>Email</th><th>Branch</th><th>Semester</th><th>Sec</th><th>Action</th></tr>
+                            </thead>
+                            <tbody id="studentBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/portal.js"></script>
+</body>
+</html>
